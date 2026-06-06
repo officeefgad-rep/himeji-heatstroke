@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>熱中症 応急処置ガイド｜姫路城</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+.app{max-width:420px;margin:0 auto;padding:14px}
+.step{display:none}
+.step.active{display:block}
+
+.hdr{background:#1d9e75;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hdr-sub{font-size:11px;opacity:0.85;margin-bottom:3px;letter-spacing:0.03em}
+.hdr-title{font-size:19px;font-weight:600;letter-spacing:-0.01em}
+
+.hdr-red{background:#C04040;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hdr-red-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.hdr-red-sub{font-size:13px;opacity:0.9;line-height:1.5}
+
+.hdr-done{background:#3B6D11;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;text-align:center}
+.hdr-done-title{font-size:20px;font-weight:600;margin-bottom:3px}
+.hdr-done-sub{font-size:12px;opacity:0.85}
+
+.card{background:#fff;border:1px solid #e0e0dc;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card-label{font-size:10px;color:#888;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:7px}
+.card-jp{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:8px;line-height:1.5}
+.card-en{font-size:15px;color:#555;line-height:1.6;margin-bottom:12px}
+.card-note{font-size:12px;color:#888;line-height:1.6;border-top:1px solid #f0f0ee;padding-top:10px;margin-top:4px}
+
+.speak-btn{width:100%;padding:14px;border-radius:10px;border:1.5px solid #1d9e75;background:#e1f5ee;color:#0f6e56;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;-webkit-tap-highlight-color:transparent}
+.speak-btn:active,.speak-btn.speaking{background:#1d9e75;color:#fff;border-color:#1d9e75}
+
+.progress{display:flex;gap:7px;margin-bottom:14px;justify-content:center;align-items:center}
+.dot{width:9px;height:9px;border-radius:5px;background:#d0d0cc;transition:all 0.2s}
+.dot.done{background:#1d9e75}
+.dot.active{background:#1d9e75;width:22px}
+
+.judge-label{font-size:14px;color:#666;margin-bottom:10px;text-align:center}
+.yn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-yes{padding:20px 10px;border-radius:12px;border:none;background:#eaf3de;color:#27500A;font-size:18px;font-weight:600;cursor:pointer;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.btn-yes:active{background:#97C459}
+.btn-no{padding:20px 10px;border-radius:12px;border:none;background:#fcebeb;color:#791F1F;font-size:18px;font-weight:600;cursor:pointer;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.btn-no:active{background:#F09595}
+.btn-sub{font-size:12px;font-weight:400;display:block;margin-top:3px}
+
+.btn-start{width:100%;padding:18px;border-radius:12px;border:none;background:#1d9e75;color:#fff;font-size:18px;font-weight:600;cursor:pointer;margin-top:4px;-webkit-tap-highlight-color:transparent}
+.btn-start:active{background:#0f6e56}
+.btn-next{width:100%;padding:18px;border-radius:12px;border:none;background:#1d9e75;color:#fff;font-size:18px;font-weight:600;cursor:pointer;margin-top:4px;-webkit-tap-highlight-color:transparent}
+.btn-next:active{background:#0f6e56}
+.btn-119{width:100%;padding:22px;border-radius:12px;border:none;background:#C04040;color:#fff;font-size:26px;font-weight:700;cursor:pointer;margin-bottom:10px;letter-spacing:0.05em;-webkit-tap-highlight-color:transparent}
+.btn-119:active{background:#8B2020}
+.btn-restart{width:100%;padding:16px;border-radius:12px;border:1px solid #ccc;background:#f5f5f3;color:#444;font-size:15px;font-weight:500;cursor:pointer;margin-top:6px;-webkit-tap-highlight-color:transparent}
+.btn-restart:active{background:#e8e8e5}
+.btn-back{width:100%;padding:14px;border-radius:12px;border:1px solid #d0d0cc;background:#f5f5f3;color:#666;font-size:15px;font-weight:500;cursor:pointer;margin-top:6px;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-back:active{background:#e8e8e5}
+
+.action-card{background:#f8f8f6;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.action-title{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:5px}
+.action-sub{font-size:13px;color:#555;line-height:1.7}
+
+.scope{text-align:center;margin-top:16px;padding:10px;font-size:11px;color:#aaa;line-height:1.6}
+
+.icon-spk::before{content:"▶ "}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- START -->
+<div id="step-start" class="step active">
+  <div class="hdr">
+    <div class="hdr-sub">姫路城コンシェルジュ用 / Himeji Castle</div>
+    <div class="hdr-title">熱中症 応急処置ガイド</div>
+  </div>
+  <div class="card">
+    <div class="card-label">使い方</div>
+    <div style="font-size:16px;line-height:1.8;color:#1a1a1a;margin-bottom:10px">
+      ① 英文ボタンを押すと<br>　 スマホが英語で読み上げます<br>
+      ② YES / NO で次へ進みます<br>
+      ③ 119が必要な場面では<br>　 赤いボタンで直接発信できます
+    </div>
+    <div style="font-size:13px;color:#888;line-height:1.6">
+      Press the speak button — your phone reads the English aloud.<br>
+      Use YES / NO to move through each check.
+    </div>
+  </div>
+  <button class="btn-start" onclick="go('step-1')">対応を開始する →</button>
+  <div class="scope">
+    このガイドは応急対応の範囲を定めるものです。医療的判断は行いません。<br>
+    First aid scope only. No medical diagnosis is made.<br><br>
+    姫路城コンシェルジュ / Himeji Castle Concierge<br>
+    office [éf] — Design Before It Breaks
+  </div>
+</div>
+
+<!-- CHECK 1 -->
+<div id="step-1" class="step">
+  <div class="progress">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <button class="btn-back" onclick="go('step-start')">← 開始画面に戻る</button>
+  <div class="hdr" style="margin-top:10px">
+    <div class="hdr-sub">CHECK 1 &nbsp;／&nbsp; 詳細は別紙 P.2</div>
+    <div class="hdr-title">意識の確認</div>
+  </div>
+  <div class="card">
+    <div class="card-label">声をかける</div>
+    <div class="card-jp">「聞こえますか？わかりますか？」</div>
+    <div class="card-en">"Can you hear me?<br>Can you understand me?"</div>
+    <button class="speak-btn" onclick="speak('Can you hear me? Can you understand me?', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="card">
+    <div class="card-label">判断する</div>
+    <div class="judge-label">はっきり答えられましたか？</div>
+    <div class="yn-row">
+      <button class="btn-yes" onclick="go('step-2')">YES<span class="btn-sub">答えられた</span></button>
+      <button class="btn-no" onclick="go('call-119')">NO<span class="btn-sub">反応なし・曖昧</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECK 2 -->
+<div id="step-2" class="step">
+  <div class="progress">
+    <div class="dot done"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <button class="btn-back" onclick="go('step-1')">← CHECK 1 に戻る</button>
+  <div class="hdr" style="margin-top:10px">
+    <div class="hdr-sub">CHECK 2</div>
+    <div class="hdr-title">移動の確認</div>
+  </div>
+  <div class="card">
+    <div class="card-label">声をかける</div>
+    <div class="card-jp">「涼しい場所に一緒に移動しましょう。歩けますか？」</div>
+    <div class="card-en">"Let's move to a cooler place together.<br>Can you walk?"</div>
+    <button class="speak-btn" onclick="speak('Let\'s move to a cooler place together. Can you walk?', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="card">
+    <div class="card-label">判断する</div>
+    <div class="judge-label">自力で歩けますか？</div>
+    <div class="yn-row">
+      <button class="btn-yes" onclick="go('step-3')">YES<span class="btn-sub">歩けた</span></button>
+      <button class="btn-no" onclick="go('call-119')">NO<span class="btn-sub">ふらつき・不可</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECK 3 -->
+<div id="step-3" class="step">
+  <div class="progress">
+    <div class="dot done"></div>
+    <div class="dot done"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+  </div>
+  <button class="btn-back" onclick="go('step-2')">← CHECK 2 に戻る</button>
+  <div class="hdr" style="margin-top:10px">
+    <div class="hdr-sub">CHECK 3 &nbsp;／&nbsp; 詳細は別紙 P.3</div>
+    <div class="hdr-title">冷却と水分補給</div>
+  </div>
+  <div class="card">
+    <div class="card-label">まず同意を得る</div>
+    <div class="card-jp">「冷やさせてもらえますか？」</div>
+    <div class="card-en">"May I help cool you down?"</div>
+    <button class="speak-btn" onclick="speak('May I help cool you down?', this)" style="margin-bottom:0">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+    <div class="card-note">同性スタッフを呼ぶ（約5分）。到着まで日陰で安静。<br>冷却箇所：首・脇の下・足の付け根</div>
+  </div>
+  <div class="card">
+    <div class="card-label">同性スタッフ到着後に伝える</div>
+    <div class="card-jp" style="font-size:17px">「同性のスタッフが来ました。一緒に対応します。」</div>
+    <div class="card-en">"A staff member of the same gender is here to help you."</div>
+    <button class="speak-btn" onclick="speak('A staff member of the same gender is here to help you.', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="card">
+    <div class="card-label">水分補給の確認</div>
+    <div class="card-jp">「これを飲めますか？」</div>
+    <div class="card-en">"Can you drink this?<br>Can you swallow safely?"</div>
+    <button class="speak-btn" onclick="speak('Can you drink this? Can you swallow safely?', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="card">
+    <div class="card-label">判断する</div>
+    <div class="judge-label">飲めましたか？むせていませんか？</div>
+    <div class="yn-row">
+      <button class="btn-yes" onclick="go('step-4')">YES<span class="btn-sub">飲めた</span></button>
+      <button class="btn-no" onclick="go('call-119')">NO<span class="btn-sub">むせ・嘔吐</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECK 4 -->
+<div id="step-4" class="step">
+  <div class="progress">
+    <div class="dot done"></div>
+    <div class="dot done"></div>
+    <div class="dot done"></div>
+    <div class="dot active"></div>
+  </div>
+  <button class="btn-back" onclick="go('step-3')">← CHECK 3 に戻る</button>
+  <div class="hdr" style="margin-top:10px">
+    <div class="hdr-sub">CHECK 4</div>
+    <div class="hdr-title">症状改善の確認</div>
+  </div>
+  <div class="card">
+    <div class="card-label">声をかける</div>
+    <div class="card-jp">「さっきより楽になりましたか？」</div>
+    <div class="card-en">"Do you feel any better than before?"</div>
+    <button class="speak-btn" onclick="speak('Do you feel any better than before?', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="card">
+    <div class="card-label">判断する</div>
+    <div class="judge-label">症状は改善しましたか？</div>
+    <div class="yn-row">
+      <button class="btn-yes" onclick="go('step-done')">YES<span class="btn-sub">改善した</span></button>
+      <button class="btn-no" onclick="go('call-119')">NO<span class="btn-sub">改善なし・悪化</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- 119 -->
+<div id="call-119" class="step">
+  <button class="btn-back" onclick="history_back()">← 一つ前に戻る</button>
+  <div class="hdr-red" style="margin-top:10px">
+    <div class="hdr-red-title">119 を要請してください</div>
+    <div class="hdr-red-sub">
+      反応が鈍い・ない場合は即要請。<br>
+      迷ったら呼ぶ。救急車到着まで約10分。<br>
+      到着まで必ず付き添う。一人にしない。
+    </div>
+  </div>
+  <button class="btn-119" onclick="call119()">119 に電話する</button>
+  <div class="card">
+    <div class="card-label">到着まで（約10分）の対応</div>
+    <div style="font-size:15px;line-height:1.8;color:#1a1a1a">
+      ・声をかけ続ける<br>
+      ・足を少し上げる<br>
+      ・呼吸を確認する<br>
+      ・一人にしない
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">英語で状況を伝える</div>
+    <div class="card-en" style="margin-bottom:10px">"I have called an ambulance. Please stay calm. Help will arrive in about ten minutes."</div>
+    <button class="speak-btn" onclick="speak('I have called an ambulance. Please stay calm. Help will arrive in about ten minutes.', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="action-card">
+    <div class="action-title">対応記録を残す（別紙 P.4）</div>
+    <div class="action-sub">発見時刻・症状・対応・引継ぎ先を記入する</div>
+  </div>
+  <button class="btn-restart" onclick="go('step-start')">最初に戻る</button>
+</div>
+
+<!-- DONE -->
+<div id="step-done" class="step">
+  <div class="hdr-done">
+    <div class="hdr-done-title">対応完了</div>
+    <div class="hdr-done-sub">CHECK 1〜4 すべて通過しました</div>
+  </div>
+  <div class="card">
+    <div class="card-label">引き続き伝える</div>
+    <div class="card-jp" style="font-size:17px">「ゆっくり休んでください。もうしばらくここにいてください。」</div>
+    <div class="card-en">"Please continue resting here for a while.<br>Do not return to activity yet."</div>
+    <button class="speak-btn" onclick="speak('Please continue resting here for a while. Do not return to activity yet.', this)">
+      <span class="icon-spk"></span>英語で読み上げる
+    </button>
+  </div>
+  <div class="action-card">
+    <div class="action-title">次にすること</div>
+    <div class="action-sub">
+      ・対応記録を記入する（別紙 P.4）<br>
+      ・症状が再発した場合は最初から再開<br>
+      ・単独での帰宅は勧めない
+    </div>
+  </div>
+  <button class="btn-restart" onclick="go('step-start')">最初に戻る</button>
+  <div class="scope">
+    このガイドは応急対応の範囲を定めるものです。医療的判断は行いません。<br>
+    First aid scope only. No medical diagnosis is made.
+  </div>
+</div>
+
+</div>
+<script>
+var history_stack = [];
+function go(id){
+  var current = document.querySelector('.step.active');
+  if(current) history_stack.push(current.id);
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function history_back(){
+  if(history_stack.length > 0){
+    var prev = history_stack.pop();
+    document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});
+    document.getElementById(prev).classList.add('active');
+    window.scrollTo(0,0);
+  } else {
+    go('step-start');
+  }
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){
+    alert('音声読み上げに対応していません。\nChrome または Safari をご使用ください。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(function(b){b.classList.remove('speaking')});
+  var utt=new SpeechSynthesisUtterance(text);
+  utt.lang='en-US';
+  utt.rate=0.88;
+  utt.pitch=1.0;
+  btn.classList.add('speaking');
+  utt.onend=function(){btn.classList.remove('speaking')};
+  utt.onerror=function(){btn.classList.remove('speaking')};
+  window.speechSynthesis.speak(utt);
+}
+function call119(){
+  var ua=navigator.userAgent;
+  if(ua.match(/iPhone|iPad|Android/i)){
+    window.location.href='tel:119';
+  } else {
+    alert('119番に電話してください。\nPlease call 119 now.');
+  }
+}
+</script>
+</body>
+</html>
